@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T05:29:35.313744+00:00",
+  "timestamp": "2026-12-20T04:37:00.415553+00:00",
   "repo": "thibmeu/draft-meunier-webbotauth-registry",
   "labels": [
     {
@@ -84,6 +84,22 @@
       "body": "With the introduction of IP address, and the optionality of all fields, this would make it much simpler to reference and adopt.\n\nThe key feature is that you can have\n\n`Registry --> Card --> Metadata`\n\nMultiple registries can point to the same card which can reference metadata: jwks_uri, ips_uri, purpose, etc\n\n---\n\nTaken from the original issue: https://github.com/thibmeu/http-message-signatures-directory/issues/96\n",
       "createdAt": "2026-09-10T13:12:26Z",
       "updatedAt": "2026-09-10T13:12:26Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 3,
+      "id": "I_kwDOUU9wZs8AAAABpgQlNw",
+      "title": "Registry-asserted vetting tiers and qualification criteria as wild directories grow",
+      "url": "https://github.com/thibmeu/draft-meunier-webbotauth-registry/issues/3",
+      "state": "OPEN",
+      "author": "agentbouncer",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Sharing some practical implementer feedback from running an in-process Web Bot Auth verifier (AgentBouncer), where we currently sync ~2,000 active Ed25519 keys (~1,300 from Cloudflare Radar plus several hundred live `/.well-known/http-message-signatures-directory` endpoints discovered across the open web and MCP ecosystem, including active MCP gateways not listed in Radar yet, with total keys growing by ~100/week).\n\nWhen origins (for example, an e-commerce store exposing public catalog and shopping tools to user-driven agents) try to write granular **per-tool / per-endpoint** access policies, raw signature verification immediately hits an authorization gap. Rather than maintaining per-bot allowlists, operators want to write simple tier-based rules across tools:\n- Keep read-only catalog search open to Tier 1-2 (or rate-limited Tier 3),\n- Restrict higher-cost or state-changing tools (inventory holds, quotes, cart/checkout actions) strictly to Tier 1 recognized platforms or Tier 2 verified organizations,\n- Block scrapers rotating $1 domains with valid self-hosted key directories.\n\nToday we derive three tiers heuristically on our side by combining Cloudflare Radar metadata (`operator` + `Direct` vs. `Intermediary` access level) with domain/organization verification, placing unverified wild directories into Tier 3, and layering bounded origin abuse feedback as a demotion circuit breaker.\n\nAs more registries and hosted directories appear (along the lines of #1 on registry linking and `draft-singh-webbotauth-hosted-directories`), every verifier inventing its own tier heuristics will fragment policies across origins.\n\nTwo questions on `draft-meunier-webbotauth-registry-04`:\n1. Do you see room in the registry schema for an optional **registry-asserted** vetting/assurance tier (set by the registry operator, not self-claimed in the bot's Signature Agent Card), along with baseline criteria for how an operator qualifies?\n2. Has there been any thought on how origins or downstream verifiers could feed corroborated abuse signals back to a registry when an intermediary or verified key goes rogue, while staying within the WG charter boundaries?\n\nHappy to share aggregate stats from our directory scans if useful.\n\nAlexey",
+      "createdAt": "2026-12-17T14:35:39Z",
+      "updatedAt": "2026-12-17T14:35:39Z",
       "closedAt": null,
       "comments": []
     }
